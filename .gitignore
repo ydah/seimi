@@ -1,0 +1,24 @@
+# RubyGems build artifacts
+*.gem
+/pkg/
+Gemfile.lock
+
+# Bundler local state
+/.bundle/
+/vendor/bundle/
+
+# Test and coverage output
+/coverage/
+/tmp/
+/log/
+
+# Generated documentation
+/.yardoc/
+/doc/
+/rdoc/
+
+# Editor and OS files
+.DS_Store
+*.swp
+*.swo
+*~

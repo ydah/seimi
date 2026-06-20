@@ -1,0 +1,9 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+$stdout.set_encoding(Encoding::UTF_8)
+$stderr.set_encoding(Encoding::UTF_8)
+
+require "seimi/cli"
+
+exit Seimi::CLI.run(ARGV)
