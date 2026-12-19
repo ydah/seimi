@@ -1,23 +1,17 @@
-<div align="center">
-
-# seimi
+<h1 align="center">
+  <a href="https://ydah.github.io/seimi/"><img src="docs/gem.svg" width="80" alt=""></a><br>
+  seimi
+</h1>
 
 <p align="center">
   <a href="https://rubygems.org/gems/seimi"><img src="https://img.shields.io/gem/v/seimi?style=flat-square&amp;label=gem&amp;color=319e8c&amp;logo=rubygems&amp;logoColor=white" alt="RubyGems version"></a>
-  <a href="https://rubygems.org/gems/seimi"><img src="https://img.shields.io/gem/dt/seimi?style=flat-square&amp;label=downloads&amp;color=4d69af" alt="Total RubyGems downloads"></a>
   <a href="seimi.gemspec"><img src="https://img.shields.io/badge/Ruby-3.0%2B-cc342d?style=flat-square&amp;logo=ruby&amp;logoColor=white" alt="Ruby &gt;= 3.0"></a>
   <a href="https://github.com/ydah/seimi/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/seimi/ci.yml?style=flat-square&amp;branch=main&amp;label=CI" alt="CI status"></a>
-  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-MIT-356aa0?style=flat-square" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ydah/seimi/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/seimi/codeql.yml?style=flat-square&amp;branch=main&amp;label=CodeQL" alt="CodeQL status"></a>
-  <a href="https://github.com/ydah/seimi/actions/workflows/zizmor.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/seimi/zizmor.yml?style=flat-square&amp;branch=main&amp;label=zizmor" alt="zizmor status"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-history-626b80?style=flat-square" alt="Changelog"></a>
-  <a href="https://github.com/ydah/seimi/issues"><img src="https://img.shields.io/github/issues/ydah/seimi?style=flat-square&amp;label=issues" alt="Open issues"></a>
+  <a href="https://ydah.github.io/seimi/">Website</a> · <a href="https://ydah.github.io/seimi/reference/">Reference Guide</a>
 </p>
-
-</div>
 
 ## 序
 

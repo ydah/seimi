@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | seimi</title>
+  <meta name="description" content="化学式から元素の数やモル質量を求め、反応式の係数を計算します。">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">seimi</a>
+    <a href="https://github.com/ydah/seimi">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#用方">用方</a>
+<a href="#咎の品々">咎の品々</a>
+<a href="#名の由来">名の由来</a>
+<a href="#添状">添状</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/seimi#readme">seimi README on main</a>. Check the <a href="https://rubygems.org/gems/seimi">published version</a> for release availability.</p>
+<h2 id="用方">用方</h2>
+<p>書物の内にて用ひ候折は、先づ読込み給ふ可く候。</p>
+<pre><code class="language-ruby">require &quot;seimi&quot;
+
+Seimi.molar_mass(&quot;H2O&quot;)
+#=&gt; 18.015
+
+formula = Seimi::Formula.parse(&quot;Ca(OH)2&quot;)
+formula.composition
+#=&gt; {&quot;Ca&quot;=&gt;1, &quot;O&quot;=&gt;2, &quot;H&quot;=&gt;2}
+formula.molar_mass
+#=&gt; 74.092
+
+equation = Seimi::Equation.balance(&quot;Fe + O2 -&gt; Fe2O3&quot;)
+equation.coefficients
+#=&gt; [4, 3, 2]
+equation.to_s
+#=&gt; &quot;4Fe + 3O2 -&gt; 2Fe2O3&quot;
+
+ion = Seimi::Formula.parse(&quot;SO4^2-&quot;)
+ion.charge
+#=&gt; -2
+
+hydrate = Seimi::Formula.parse(&quot;CuSO4·5H2O&quot;)
+hydrate.composition
+#=&gt; {&quot;Cu&quot;=&gt;1, &quot;S&quot;=&gt;1, &quot;O&quot;=&gt;9, &quot;H&quot;=&gt;10}
+
+isotope = Seimi::Formula.parse(&quot;[13C]H4&quot;)
+isotope.molar_mass
+#=&gt; 17.0353548351
+</code></pre>
+<p>命令の口より用ひ候折は、左の如く書付け給ふ可く候。</p>
+<pre><code class="language-bash">seimi kaibou &quot;Ca(OH)2&quot;
+seimi tsuriai &quot;Fe + O2 -&gt; Fe2O3&quot;
+seimi tsuriai &quot;Ag+ + Cl- -&gt; AgCl&quot;
+seimi tsuriai &quot;Ag++Cl--&gt;AgCl&quot;
+</code></pre>
+<p>解剖の返書には、元素の内訳、分子の量、算木の図を掲げ候。</p>
+<pre><code class="language-text">〔Ca(OH)2 解剖の覚〕
+一、かるしうむ(Ca) 四十・〇七八 匁掛ける一つ
+一、酸素(O) 三十一・九九八 匁掛ける二つ
+一、水素(H) 二・〇一六 匁掛ける二つ
+〆て 分子の量 凡そ七十四・〇九二 に候
+右の如く相違なく候 也
+</code></pre>
+<p>釣合の返書には、元素釣合の盤と釣合ひたる式を掲げ候。</p>
+<pre><code class="language-text">四Fe 三O2 を合せ、二Fe2O3 と成り申し候(洋数字にて 4Fe + 3O2 -&gt; 2Fe2O3) 也
+</code></pre>
+<p>いおん式は <code>NH4+</code>、<code>Fe3+</code>、<code>SO4^2-</code>、<code>SO4²⁻</code> の形を受け候。反応式にていおんを用ひ候折は、<code>Ag+ + Cl-</code> の如く空白を置き候ても、<code>Ag++Cl-</code> の如く電荷の符と区切の符を続け候ても読取り候。</p>
+<p>水和物は <code>CuSO4·5H2O</code> 又は <code>CuSO4.5H2O</code> の形を受け、点の後の数を水和の倍数として数へ候。同位体は <code>[13C]H4</code> 又は <code>^13CH4</code> の形を受け、分子の量には同梱の同位体質量表を用ひ、反応式の釣合にては同位体を別の印として扱ひ候。重水素 <code>D</code> と三重水素 <code>T</code> も水素同位体として読み候。</p>
+<h2 id="咎の品々">咎の品々</h2>
+<p>式の字に紛れ有る折は <code>Seimi::ParseError</code> を返し申候。元素表に無き記号は <code>Seimi::UnknownElementError</code> を返し申候。釣合の術無き反応式は <code>Seimi::UnbalancedError</code> を返し申候。</p>
+<p>命令の絡繰は咎を捕へ、左の形にて知らせ申候。</p>
+<pre><code class="language-text">咎: 見知らぬ元素に候: 「Xx」。当絡繰の知る元素は百十八種に候
+</code></pre>
+<h2 id="名の由来">名の由来</h2>
+<p>舎密は江戸後期に化学を指したる言葉に候。宇田川榕菴先生の『舎密開宗』は、西洋の化学を日本の学びへ移し入れたる書に候。酸素、水素、窒素、炭素等の訳語も、此学びの流れにて広まり候。此gemは其名を借り、今の計算を古き詞に包み候。</p>
+<h2 id="添状">添状</h2>
+<p>此品はMITの札にて分け候。直し、試し、添書は何れも歓迎仕り候。然れども公開の前には、<code>bundle exec rake test</code> と <code>gem build seimi.gemspec</code> を通し給ふ可く候。</p>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/seimi">RubyGems</a>
+  <a href="https://github.com/ydah/seimi#readme">README</a>
+  <a href="https://github.com/ydah/seimi/issues">Issues</a>
+</footer>
+</body>
+</html>

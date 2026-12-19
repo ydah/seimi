@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruby で化学反応式を釣り合わせる | seimi</title>
+  <meta name="description" content="化学式から元素の数やモル質量を求め、反応式の係数を計算します。">
+  <link rel="icon" href="./gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="./"><img src="./gem.svg" width="36" height="36" alt="">seimi</a>
+    <a href="./reference/">Reference Guide</a><a href="https://github.com/ydah/seimi">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <h1>Ruby で化学反応式を釣り合わせる</h1>
+    <p>化学式から元素の数やモル質量を求め、反応式の係数を計算します。</p>
+    <div class="actions">
+      <a class="primary" href="#start">Get started <span aria-hidden="true">→</span></a>
+      <a href="./reference/">Reference Guide</a>
+    </div>
+  </div>
+  <div class="start" id="start">
+    <section>
+      <h2>Quick start</h2>
+      <p>Install from RubyGems with Ruby ≥ 3.0.</p>
+      <pre><code>gem install seimi</code></pre>
+      <a href="https://github.com/ydah/seimi#誂方">誂方 on GitHub</a>
+      <a href="https://rubygems.org/gems/seimi">Releases on RubyGems</a>
+    </section>
+    <section class="example">
+      <h2>Example <small>Shell</small></h2>
+      <pre tabindex="0"><code>seimi kaibou "Ca(OH)2"
+seimi tsuriai "Fe + O2 -&gt; Fe2O3"
+seimi tsuriai "Ag+ + Cl- -&gt; AgCl"
+seimi tsuriai "Ag++Cl--&gt;AgCl"</code></pre>
+      <a href="https://github.com/ydah/seimi#用方">View example on main <span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/seimi">RubyGems</a>
+  <a href="https://github.com/ydah/seimi#readme">README</a>
+  <a href="https://github.com/ydah/seimi/issues">Issues</a>
+</footer>
+</body>
+</html>
